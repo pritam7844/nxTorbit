@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --crm-teal: #0d6b6b;
+    --crm-teal-dark: #0a5555;
+    --crm-teal-hover: #0f7a7a;
+    --crm-bg: #f0f2f4;
+    --crm-border: #e5e7eb;
+    --sidebar-from: #0d6b6b;
+    --sidebar-to: #042e2e;
+    --tree-line: rgba(255, 255, 255, 0.15);
+    --sidebar-active-bg: rgba(255, 255, 255, 0.12);
+    --sidebar-hover-bg: rgba(255, 255, 255, 0.08);
+  }
+
+  html,
+  body,
+  #root {
+    @apply h-full antialiased;
+    font-family: 'DM Sans', 'Nunito Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--crm-bg);
+    color: #1a1c1e;
+  }
+}
+
+@layer components {
+
+  /* ── Page Banner / Section Header ─────────────────────────────────────────── */
+  .page-banner {
+    @apply relative px-6 py-4 flex items-center justify-between flex-wrap gap-3;
+    background: linear-gradient(135deg, #0d6b6b 0%, #054545 100%);
+    border-radius: 0;
+    margin: 0;
+  }
+
+  /* ── Cards ─────────────────────────────────────────────────────────────────── */
+  .card {
+    @apply bg-white border border-gray-100 overflow-hidden;
+    border-radius: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03), 0 2px 4px rgba(0, 0, 0, 0.02);
+    transition: all 0.2s ease;
+  }
+
+  .card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10), 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  /* ── Inputs ─────────────────────────────────────────────────────────────────── */
+  .input-base {
+    @apply px-3 py-2 bg-white border border-gray-200 text-sm text-gray-800 placeholder-gray-400 focus:outline-none transition-all duration-150;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .input-base:focus {
+    border-color: var(--crm-teal);
+    box-shadow: 0 0 0 3px rgba(13, 107, 107, 0.12);
+  }
+
+  /* ── Tabs ─────────────────────────────────────────────────────────────────── */
+  .tab-btn {
+    @apply inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold border-b-2 transition-all duration-150 whitespace-nowrap;
+  }
+
+  .tab-btn-active {
+    @apply border-b-2 text-crm-primary;
+    border-color: var(--crm-teal);
+  }
+
+  .tab-btn-inactive {
+    @apply border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300;
+  }
+
+  /* ── Table ─────────────────────────────────────────────────────────────────── */
+  .table-th {
+    @apply px-4 py-3 text-left text-xs font-semibold text-gray-600 bg-gray-50 border-b border-gray-200 whitespace-nowrap;
+  }
+
+  .table-td {
+    @apply px-4 py-3 text-sm text-gray-700 border-b border-gray-100;
+  }
+
+  /* ── Pagination ─────────────────────────────────────────────────────────────── */
+  .page-btn {
+    @apply w-8 h-8 flex items-center justify-center rounded border border-gray-300 text-xs font-medium transition-all duration-150 text-gray-600;
+  }
+
+  .page-btn:hover {
+    border-color: var(--crm-teal);
+    color: var(--crm-teal);
+  }
+
+  .page-btn-active {
+    background-color: var(--crm-teal);
+    @apply text-white border-transparent;
+  }
+
+  /* ── Buttons ─────────────────────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2 rounded text-white text-sm font-semibold transition-all duration-150;
+    background-color: var(--crm-teal);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--crm-teal-dark);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded border border-gray-300 text-sm font-medium text-gray-600 bg-white transition-all duration-150 hover:border-gray-400;
+  }
+
+  .btn-ghost-white {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-white/30 bg-white/10 text-white text-xs font-semibold hover:bg-white/20 transition-all;
+  }
+
+  /* ── Section Title ─────────────────────────────────────────────────────────── */
+  .section-title {
+    @apply text-sm font-bold text-gray-800 mb-4 pb-2 border-b border-gray-200;
+  }
+
+  /* ── Breadcrumb ─────────────────────────────────────────────────────────────── */
+  .breadcrumb-link {
+    @apply text-xs font-medium transition-colors;
+    color: var(--crm-teal);
+  }
+
+  .breadcrumb-link:hover {
+    text-decoration: underline;
+  }
+
+  .breadcrumb-sep {
+    @apply text-gray-400 text-xs mx-1;
+  }
+
+  .breadcrumb-current {
+    @apply text-xs text-gray-500;
+  }
+
+  /* ── Scrollbar ─────────────────────────────────────────────────────────────── */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-gray-300;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+  }
+
+  /* ── Sidebar Modernization ───────────────────────────────────────────────── */
+  .modern-tree-menu {
+    @apply !bg-transparent !border-none;
+  }
+
+  .modern-tree-menu .ant-menu-item,
+  .modern-tree-menu .ant-menu-submenu-title {
+    @apply !rounded-xl !mx-1 !my-1 !transition-all !duration-200 !h-11 !flex !items-center !px-4;
+  }
+
+  .modern-tree-menu .ant-menu-item:hover,
+  .modern-tree-menu .ant-menu-submenu-title:hover {
+    @apply !bg-gray-50 !text-[#0d6b6b];
+  }
+
+  .modern-tree-menu .ant-menu-item-selected {
+    @apply !bg-[#e6f4f4] !text-[#0d6b6b] !font-bold shadow-sm shadow-teal-500/5;
+  }
+
+  .modern-tree-menu .ant-menu-item-selected::after {
+    @apply !hidden;
+  }
+
+  .modern-tree-menu .ant-menu-submenu-arrow {
+    @apply !hidden;
+  }
+
+  .modern-tree-menu .ant-menu-inline .ant-menu-item {
+    @apply !h-10 !text-gray-500;
+  }
+
+  .modern-tree-menu .ant-menu-sub {
+    @apply !bg-transparent relative ml-4 !transition-all !duration-300;
+  }
+
+  /* Vertical Tree Connector Line */
+  .modern-tree-menu .ant-menu-sub::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: -10px;
+    bottom: 20px;
+    width: 1.5px;
+    background: #e5e7eb;
+    z-index: 1;
+    border-radius: 1px;
+  }
+
+  /* Horizontal Item Connectors */
+  .modern-tree-menu .ant-menu-sub .ant-menu-item::before {
+    content: '';
+    position: absolute;
+    left: -16px;
+    top: 50%;
+    width: 12px;
+    height: 1.5px;
+    background: #e5e7eb;
+    z-index: 1;
+    border-radius: 1px;
+  }
+
+  .modern-tree-menu .ant-menu-item-selected .ant-badge {
+    @apply !bg-[#0d6b6b] !text-white !border-transparent shadow-sm;
+  }
+
+  /* Hover scale for icons */
+  .modern-tree-menu .ant-menu-item:hover .icon-wrapper,
+  .modern-tree-menu .ant-menu-submenu-title:hover .icon-wrapper {
+    @apply scale-110 text-[#0d6b6b];
+  }
+}
